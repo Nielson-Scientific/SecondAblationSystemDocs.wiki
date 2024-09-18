@@ -12,3 +12,4 @@ There are two types of laser beam reflections, and both can be potentially hazar
 
 Diffuse reflections are caused when the laser reflects off of a microscopically rough surface, such as wood or plastic. The resultant laser power is significantly spread out and thus much less of a hazard; however, the spread-out laser radiation can still be harmful to human vision. Lab policy thus requires safety goggles to be worn whenever the laser is on, unless the protective curtain is completely closed and sealed. In addition, anytime the laser is on, and the curtain is open, the lab warning light should be illuminated so that people do not enter unintentionally.
 
+![image](https://github.com/user-attachments/assets/e85dcb95-ce1e-46bb-82ad-86e0d5d39848)
