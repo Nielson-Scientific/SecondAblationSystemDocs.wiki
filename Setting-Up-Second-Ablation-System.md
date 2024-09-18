@@ -45,4 +45,17 @@ The script should have created a 'settings.cfg' file in the root directory. This
 Setup for controlling an actual machine requires several additional steps. First perform all the setup steps for PC configuration, except the last (Verify Configuration File). Then continue the guide from this point
 
 ## Install necessary stage libraries
-The stage is the part of the machine that moves the samples. At the moment, two stages are supported: the PI stage by ACS Motion and the Thorlabs stage. These will be referred to as 'Thorlabs' and 'PI'. 
+The stage is the part of the machine that moves the samples. At the moment, two stages are supported: the PI stage by ACS Motion and the Thorlabs stage. These will be referred to as 'Thorlabs' and 'PI'. The ACS Motion libraries are called SPiiPlusPython and ACS Suite and are not provided on this Wiki currently for licensing reasons, but contact a member of the lab to retrieve them.
+
+For Thorlabs, I do not know.
+## *Note: adding a new stage*
+
+If you are trying to add a new stage that has not been configured before, you will need to implement a StageControl class for it. In src/Controllers/StageControl there is an abstract class called StageControl.py. Implementing this class will enable the software to interface with your stage. You will also have to do a global search for everywhere the STAGE variable is used throughout code. This is imported from settings.cfg at launch, and software uses this to determine which stage to import and which features each stage supports. You will need to add your stage everywhere as an option and provide a string in settings.cfg by which your stage can be identified.
+
+
+## Setup Configuration File
+The settings.cfg file has a multitude of parameters that will need to be configured to your system. The easiest way to set up the configuration file is by using the GUI settings menu. Create a new file called settings.cfg in the root directory if none exists, or empty the current file if it does. At the top add the line `HARDWARE = False`. This will allow you to launch the application without error. Once you have launched SAS, you will see a large button at the bottom labeled 'Settings'. Clicking this button will launch the configuration interface. 
+
+<img src="https://github.com/user-attachments/assets/76725a6b-5dd6-4735-9b23-660149d9c959" alt="The settings menu" width="700" />
+
+For detailed information on configuring settings, please see the "Configuration" Wiki page.
