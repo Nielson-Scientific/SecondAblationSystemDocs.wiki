@@ -37,3 +37,6 @@ Now that the Python virtual environment is setup, run the setup script which wil
 ./config/basic_setup.sh`
 ```
 With Windows, it is more preferable to just copy and paste the script into the terminal. Ensure you are in the root directory (SecondAblationSystem). You should see a series of installer bars display and then a new 'settings.cfg' file in the root directory. 
+
+## Verify Configuration File (PC Only)
+The script should have created a 'settings.cfg' file in the root directory. This is the main configuration file, which is used to control all of the user-adjustable settings of SAS. Ensure that there is a line at the top that says `Hardware = False`. This will ensure that when the application launches, it will not attempt to connect to any equipment. Optionally, the STAGE parameter can also be set. This will force the application to behave as if it is connected to a particular piece of machinery. The two options currently supported are 'PI' and 'Thorlabs'. 
