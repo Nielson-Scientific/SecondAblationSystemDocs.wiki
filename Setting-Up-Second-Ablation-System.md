@@ -40,3 +40,9 @@ With Windows, it is more preferable to just copy and paste the script into the t
 
 ## Verify Configuration File (PC Only)
 The script should have created a 'settings.cfg' file in the root directory. This is the main configuration file, which is used to control all of the user-adjustable settings of SAS. Ensure that there is a line at the top that says `Hardware = False`. This will ensure that when the application launches, it will not attempt to connect to any equipment. Optionally, the STAGE parameter can also be set. This will force the application to behave as if it is connected to a particular piece of machinery. The two options currently supported are 'PI' and 'Thorlabs'. 
+
+# Machine Setup
+Setup for controlling an actual machine requires several additional steps. First perform all the setup steps for PC configuration, except the last (Verify Configuration File). Then continue the guide from this point
+
+## Install necessary stage libraries
+The stage is the part of the machine that moves the samples. At the moment, two stages are supported: the PI stage by ACS Motion and the Thorlabs stage. These will be referred to as 'Thorlabs' and 'PI'. 
