@@ -1,4 +1,3 @@
-# Contents
 ## Basics
 - [Introduction](https://github.com/ChrisChinh/SecondAblationSystemDocs/wiki/Introduction)
 - [Basic Laser Safety](https://github.com/ChrisChinh/SecondAblationSystemDocs/wiki/Laser-Safety)
