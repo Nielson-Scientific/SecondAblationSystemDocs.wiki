@@ -46,8 +46,16 @@ This informs SAS the ratio between control voltage and angle of rotation for a g
 SAS supports correction for galvo distortion. Due to minor imperfections in an optical setup, the galvo may distort the beam path slightly when moved in a particular way. To correct for this, we adjust for 4 different types of distortion: Skew in X and Y, and Trapezoidal in X and Y. For a more detailed description of how these parameters work, please visit this page [INSERT LINK HERE]. The distortion path file must contain 4 numbers, comma separated, that represent skew x and y and then trapezoidal in x and y respectively.
 
 
-### Confocal Settings
+### Confocal and Microscope Settings
 #### Confocal IP
 This is the IP address of the confocal sensor, if one is attached to the system via Ethernet (currently the only supported method). Set this to 'None' (without the quotes) if there is no confocal and leave the other fields blank.
 #### Confocal Offset
 This contains a tuple of 3 numbers representing the X, Y, and Z offsets between the confocal sensor and the laser ablation system. It is stored in the form '(X, Y, Z)' (without the quotes). Moving in the positive direction of these offsets should move the system from the laser to the confocal sensor. 
+#### Camera Offset
+This works in a very similar fashion to confocal offset but is designed for usage with a separate effector for microscope viewing of completed samples. Its syntax is identical to that of the confocal offset.
+#### Scan Type
+There are two supported confocal modes at the moment, 'curved' and 'flat'. Flat mode puts a slight positive offset between the laser position and the confocal scan position when probing points. This ensures that as long as the surface is flat, the confocal will never be scanning over an ablated area, which can negatively affect scan performance. Curved mode does away with this and also drastically slows scan speed, improving scan performance over a curved surface.
+
+### Laser Settings
+#### Laser Alignment Period
+This is the period at which the laser beam will be auto aligned during experiments. This is measured in seconds. 
