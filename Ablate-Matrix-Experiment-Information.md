@@ -1,0 +1,2 @@
+# Principles
+This experiment is designed to make use of the holographic beamsplitter in supported machines to enable extremely fast production of a matrix of ablated lines. Although niche, this process can allow layers of capacitive lowpass filters to be created in a matter of hours, or less. Compared to traditional galvo approaches, the beamsplitter can ablate far more material at a time, and thus does not require a galvo setup at all. The experiment is designed to automatically determine which filters can be made based on the optical setup.
