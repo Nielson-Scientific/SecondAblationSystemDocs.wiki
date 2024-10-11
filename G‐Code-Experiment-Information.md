@@ -1,4 +1,3 @@
-# G-Code
 The G-Code experiment treats the SAS as essentially a large CNC machine and enables the use of G-Codes to control the stage and laser power. 
 
 *Figure 1: The G-Code Experiment GUI*    
