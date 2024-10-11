@@ -27,3 +27,5 @@ Thus, Metal Mesh is considered the best choice for ablating any sort of filter. 
 *Figure 2: The Metal Mesh Interface*     
 <img src="https://github.com/user-attachments/assets/b22b139f-3936-43d4-8bf8-e5d860942c5d" width=500/>
 
+# MMJ Files
+MMJ (Metal Mesh Job) files are plaintext files storing the above parameters, used to store filter designs. Each line is written in the form `key=value`, where key is a string (word) and the value is a floating point (decimal) number. There should be no spaces on each line. This can be automatically generated using the Metal Mesh interface, or manually created in a text editor of choice. 
