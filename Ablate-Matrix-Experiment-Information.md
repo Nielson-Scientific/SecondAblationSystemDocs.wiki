@@ -1,6 +1,10 @@
 # Principles
 This experiment is designed to make use of the holographic beamsplitter in supported machines to enable extremely fast production of a matrix of ablated lines. Although niche, this process can allow layers of capacitive lowpass filters to be created in a matter of hours, or less. Compared to traditional galvo approaches, the beamsplitter can ablate far more material at a time, and thus does not require a galvo setup at all. The experiment is designed to automatically determine which filters can be made based on the optical setup. Ablate Matrix supports two modes of operation: "Monolith" and "Separate Beams". Monolith mode is when the optical setup is not exactly known, but the beamsplitter ablates some sort of continuous rectangle at any orientation. In this case, the optical setup does not need to be known, as the dimensions of this rectangle can be input manually and the rotation calculated based on the input information. The other mode, which is far more accurate and robust, supports any 1D or 2D beamsplitter and can draw multiple lines simultaneously with the right optics, or figure out how to make one line with more than one pass of a smaller beamsplitter.
 # Interface
+*Figure A: The Ablate Matrix interface*     
+<img src="https://github.com/user-attachments/assets/ba404cde-964f-4be6-8cc9-2df9e0c4e1c8" width=600/>
+
+
 ## Main
 - **Size (X/Y)**: Unlike Metal Mesh, the Ablate Matrix experiment supports ablating patterns of any rectangular dimensions. These entries specify the X and Y dimensions of the matrix (rectangle) to be ablated, if circle mode is disabled. If circle is selected, then only one of these entries can be filled and a circle of diameter X will be created. Units are millimeters
 - **Widths**: The matrix that is ablated will have lines of width A and separation B. In other words, A is the thickness of each line that is ablated, and B is the spacing between the lines. The lines will have a period of B + A. Units are microns.
@@ -9,6 +13,15 @@ This experiment is designed to make use of the holographic beamsplitter in suppo
 - **Separate Beams**: This checkbox toggles between the "Separate Beams" mode and the "Monolith" mode. When it is checked, the mode "Separate Beams" is selected.
 - **Use Circle**: When this selected, a circular aperture will be ablated, rather than a rectangular one. 
 ## Visualizer
+This interface is used to visualize the various possible beam paths for each holographic beamsplitter, as well as calculate the actual beam paths when "Separate Beams" mode is enabled. 
+- **Laser Kerf (per beam)**: The kerf refers to the diameter of the laser beam that provides ablating power at the depth of focus. In other words, the if a single laser beam were to be turned on and then off while pointed at a surface, the diameter of the hole ablated (assuming no thermal damage) is the same as the kerf. Units are in microns.
+- **Objective Working Distance**: The distance between the final objective of the laser ablation system and the focal plane (the sample when it is in focus). This can usually be found printed on the objective itself. Units are millimeters.
+- **Number of Orders**: Holographic beamsplitters are always labeled as *n*x*m*, where *n* is the number of orders in X, and *m* is the number of orders in Y. The number of orders refers to the number of useful beams that the holographic beamsplitter produces in that direction. For example, a 1x16 beamsplitter would produce a single line of 16 useful laser beams. A 4x4 beamsplitter would produce 16 beams total as well, but they would be arranged in a 4x4 grid. *Note: often beamsplitters produce more orders than the number printed on the side, which may show up in images. Well-designed beamsplitters will ensure that very little laser power is diverted to these extra orders*.
+- **Separation Angle**: This is the angle of separation between the different beams as they exit the holographic beamsplitter. It can be found printed on the box of the beamsplitter or by looking up the part number. Often it is referred to as $\theta_s$. Units are in degrees.
+- **Visualize**: Clicking this will open a new window with a sample picture of what the currently input optical setup would look like at the surface. The red lines are the laser beam orders, and the blue lines are the profile of what would be ablated as the laser scans vertically along the ablation surface. The diagram is to scale. Use the arrow keys to rotate the beamsplitter and view different profiles.
+- **Generate Report**: This will generate a plaintext report containing all of the possible combinations of lines and spacings that the given optical setup can produce. Useful when shopping for beamsplitters online.
 
+# Usage
+If "Separate Beams" mode is enabled, the "Visualizer" tab must be filled with a valid optical setup. The system will automatically calculate the number of passes (if the max profile is smaller than a single line width) or number of lines per pass (if applicable) and begin ablation. The calculated information is shown in the "Logging" tab. 
 
-- **
+If the specific optical setup is not known, or if only one pass per line should be used, "Separate Beam" mode should be left unchecked. Instead, the microscope feature in the main tab should be used to measure the horizontal and vertical profile of whatever beamsplitter is being used on the surface of the sample. This information can be input into "Array Width" and "Array Height", respectively. 
