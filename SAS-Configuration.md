@@ -1,13 +1,10 @@
 # The Configuration Files
-SAS is primarily configured through two files. By far the most important file is settings.cfg, which determines the settings for the application. The other file used is globals.py, which contains various global variables that inform SAS about the relevant hardware options and hard limits. As a rule of thumb, variables should only be put in globals.py if they meet the following conditions:
+SAS uses a configuration folder that is created when the application is first launched. The location of this folder is platform dependent. In Windows, it is stored in AppData/Local. To view the config directory, you can launch the application, click on Settings, and click "Show Config". Configuration files are stored in the JSON format, with the exception of the global settings file, which is stored in the YAML format. `settings.yaml` should be the only file that is configured by users. For initial hardware setup, `hardware.json` will also need to be defined.
 
-1. They should not be user changeable
-2. They should be the same for all computers running SAS
+*Note: In some older versions of SAS, a `settings.cfg` file in the root directory of the repo is used instead of `settings.yaml`. This is now deprecated and should not be used.*
 
-An example would be the list of all possible stages that SAS supports. All variables that are intended to be changeable should go in settings.cfg.
-
-# The 'settings.cfg' file
-settings.cfg, hereafter referred to as settings, is the primary configuration file for user-changeable settings or settings that vary between computers. Unless new features are being added, the settings file should only be changed through the GUI, as the GUI enforces a specific standard. At launch, SAS reads the settings file and uses it to set various global variables, which are imported throughout the program.
+# The `settings.yaml` file.
+This should be automatically created at first launch of the application. The settings in this file are automatically updated whenever settings in the app are changed, or they can be set manually here. To view the YAML file, open settings and click "View YAML". This will open the file in your text editor of choice.
 
 ## Setting Descriptions
 These will be given from a GUI perspective. Any checkbox in the GUI sets a true or false Python bool, whereas the option menus and entry boxes set TKinter StringVars Several of these are converted to floating point numbers later. 
