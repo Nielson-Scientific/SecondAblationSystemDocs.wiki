@@ -4,6 +4,7 @@ Welcome to the documentation for the Second Ablation System software and Nielson
 - [Basic Laser Safety](https://github.com/ChrisChinh/SecondAblationSystemDocs/wiki/Laser-Safety)
 ## Setup
 - [Software Setup](https://github.com/ChrisChinh/SecondAblationSystemDocs/wiki/Setting-Up-Second-Ablation-System)
+- [Hardware Configuration](https://github.com/Nielson-Scientific/SecondAblationSystemDocs/wiki/Hardware-Configuration)
 - [SAS Configuration](https://github.com/ChrisChinh/SecondAblationSystemDocs/wiki/SAS-Configuration)
 ## Experiments
 - [General Experiments](https://github.com/ChrisChinh/SecondAblationSystemDocs/wiki/Experiment-Modes-in-SAS)
