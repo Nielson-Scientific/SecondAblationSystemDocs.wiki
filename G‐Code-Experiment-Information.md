@@ -18,11 +18,30 @@ The G-Code interface supports the following inputs:
 
 # Supported commands
 The following is a list of G-Code commands currently supported by SAS. Due to the technical limits of laser ablation, the whole set of G-Codes are not supported. Unsupported G-Codes in files will simply be ignored, and a warning will be printed to the log.
-- **G0, G1, X Y**: Movement commands are supported using the usual syntax for G-Code. Additionally, a reduced movement syntax is supported for space reasons. The reduced syntax consists of `X [num] Y [num]` where num is the X and Y coordinate desired, respectively.
-- **M05**: Turns the laser output off.
-- **M03**: Turns the laser output on.
-- **V:** Follows the syntax of `V: [voltage level]` which must be between 0 and 5. This sets the laser output to the respective voltage.
-- **G43**: Uses the confocal to bring the surface back into focus at the specified point. If Pre-Scan was enabled, this does not affect any future G-Codes and is therefore superfluous. However, if Live-Scan is enabled, all future G-Codes will be executed at the Z height found by the confocal when refocusing, until another G43 command is run. This can be extremely useful where G-Code is used to ablate a few select features across a large area. Insert G43 commands every time there is likely to be a large change in surface depth.
-- **P28**: When this command is executed, the laser will pause ablation and wait for the user to select 'Yes' on a dialog box for ablation to begin again. This can be useful for transparent surfaces that the confocal cannot adequately track, as a manual alternative to G43.
-- **G4 S**: This command follows the syntax of `G4 S[num]`. This command will cause the ablation system to wait at this command for num seconds, and then resume ablation. This command is also useful because it automatically executes the movement queue before running. Thus, a command of G4 S0 will execute a spline of the preceding 50 movement commands (or less) and then continue. In G-Code commands with many sharp turns that may interfere with spline interpolation, this can be a useful way of breaking up discrete lines.
-- **M220 S**: This command follows the syntax of `M220 S[speed]`. Speed must be a number between 0 and 100. This will set the stage to execute commands at the relative speed, 100 being the maximum and 0 being the minimum. Does nothing on the Thorlabs stage.
+```
+G - Commands
+    G00 - Move with Laser Off
+    G01 - Move with Laser On
+    G04 - Dwell [Parameter S - dwell time in seconds]
+    G43 - Refocus
+    G81 - drill [Parameters: D - Diameter (mm), S - Steps(Steps optional, defaults to 1000)]
+    G82 - Rectangle
+
+M - Commands
+    M03 - Laser On
+    M04 - Set Voltage [Parameters: V (Voltage, 0-5V)]
+    M05 - Laser Off
+    M11 - Set Laser Frequency [Parameters: F (Frequency in kHz)]
+    M220 - Speed [Parameters: S (mm/s)]
+    M800 - Set Keithley VB Voltage [Parameters: V (Voltage)]
+    M801 - Set Keithley VB Output (Toggle On/Off) [Parameters: O (Output)]
+    M802 - Set Keithley VB Current (appears to be broken / not implemented)
+
+
+P - Commands
+    P0 - Water On
+    P1 - Water Off
+    P10 - Air Off
+    P11 - Air On
+    P28 - Wait for user
+```
